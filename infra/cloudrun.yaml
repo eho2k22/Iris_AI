@@ -1,0 +1,14 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: iris-api
+spec:
+  template:
+    spec:
+      containers:
+        - image: gcr.io/YOUR_PROJECT/iris-api
+          env:
+            - name: NEXT_PUBLIC_AGENT_NAME
+              value: "Iris"
+            - name: GEMINI_MODEL_NAME
+              value: "gemini-1.5-pro-002"
